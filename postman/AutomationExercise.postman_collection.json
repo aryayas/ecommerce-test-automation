@@ -1,0 +1,718 @@
+{
+  "info": {
+    "_postman_id": "ffa34bf0-d22e-4775-b936-245fb4eebe5a",
+    "name": "AutomationExercise API Tests",
+    "description": "14 REST API tests for https://automationexercise.com/api_list.\nAuthor: Yash Arya (github.com/aryayas).\nThe Accounts folder is chained: create -> get -> update -> verify -> delete -> verify deleted. Run the folders in order.\nNote: this API returns HTTP 200 for most errors and puts the real code in body.responseCode (logged as BUG-001).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products and Brands",
+      "item": [
+        {
+          "name": "API 1 - Get All Products List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Products list is not empty\", () => pm.expect(body.products.length).to.be.above(0));",
+                  "pm.test(\"Each product has id, name, price\", () => body.products.forEach(p => pm.expect(p).to.include.all.keys(\"id\",\"name\",\"price\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 2 - POST To All Products List (405)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 405\", () => pm.expect(body.responseCode).to.eql(405));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"This request method is not supported.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 3 - Get All Brands List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Brands list is not empty\", () => pm.expect(body.brands.length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 4 - PUT To All Brands List (405)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 405\", () => pm.expect(body.responseCode).to.eql(405));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"This request method is not supported.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 5 - POST To Search Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "top",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Search returns products\", () => pm.expect(body.products.length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 6 - POST To Search Product without parameter (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 400\", () => pm.expect(body.responseCode).to.eql(400));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"Bad request, search_product parameter is missing in POST request.\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Accounts (chained)",
+      "item": [
+        {
+          "name": "API 11 - POST To Create User Account",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "{{userName}}",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "15",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "6",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1999",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Test",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "User",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "QA Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "12 MI Road",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Near Test Lane",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "302001",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Rajasthan",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Jaipur",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "9876543210",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 201\", () => pm.expect(body.responseCode).to.eql(201));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"User created!\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id = Date.now();",
+                  "pm.environment.set(\"email\", `qa.postman.${id}@example.com`);",
+                  "pm.environment.set(\"password\", \"Test@\" + id);",
+                  "pm.environment.set(\"userName\", \"Postman User \" + id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 14 - GET User Account Detail By Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Returned user has the same email\", () => pm.expect(body.user.email).to.eql(pm.environment.get(\"email\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 13 - PUT To Update User Account",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/updateAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "{{userName}}",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "15",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "6",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1999",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "Test",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "User",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "QA Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "12 MI Road",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Near Test Lane",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "302001",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Rajasthan",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Jodhpur",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "9876543210",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"User updated!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 7 - POST To Verify Login with valid details",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"User exists!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 8 - POST To Verify Login without email (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 400\", () => pm.expect(body.responseCode).to.eql(400));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 9 - DELETE To Verify Login (405)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 405\", () => pm.expect(body.responseCode).to.eql(405));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"This request method is not supported.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 12 - DELETE User Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 200\", () => pm.expect(body.responseCode).to.eql(200));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"Account deleted!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API 10 - POST To Verify Login with invalid details (404)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = JSON.parse(pm.response.text());",
+                  "pm.test(\"responseCode is 404\", () => pm.expect(body.responseCode).to.eql(404));",
+                  "pm.test(\"Response time under 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Message is correct\", () => pm.expect(body.message).to.eql(\"User not found!\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
