@@ -1,0 +1,15 @@
+{
+  "invalid_login": {
+    "email": "not.a.real.user@example.com",
+    "password": "WrongPass123"
+  },
+  "search_terms": ["top", "jeans", "dress"],
+  "payment_card": {
+    "name_on_card": "Yash Arya",
+    "card_number": "4111111111111111",
+    "cvc": "123",
+    "expiry_month": "12",
+    "expiry_year": "2030",
+    "_note": "Dummy test card for the practice site only. Never use real card details."
+  }
+}

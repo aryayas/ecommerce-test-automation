@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# Secrets - never commit real logins
+.env
+
+# Generated on every run
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Newman output
+newman/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
