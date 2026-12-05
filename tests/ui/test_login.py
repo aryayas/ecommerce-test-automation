@@ -11,8 +11,16 @@ INVALID = load_json("users.json")["invalid_login"]
 
 @pytest.mark.smoke
 def test_valid_login(driver, registered_user):
-    LoginPage(driver).load().login(registered_user["email"], registered_user["password"])
-    assert HomePage(driver).logged_in_user() != "", "'Logged in as' not shown after login"
+    login = LoginPage(driver).load()
+    login.login(registered_user["email"], registered_user["password"])
+
+    logged_in_as = HomePage(driver).logged_in_user()
+    if not logged_in_as and login.is_visible(login.LOGIN_ERROR, timeout=2):
+        pytest.fail(
+            f"Site rejected the login: '{login.login_error()}'. "
+            "Check TEST_EMAIL and TEST_PASSWORD in .env"
+        )
+    assert logged_in_as == registered_user["name"]
 
 
 def test_invalid_login_shows_error(driver):
